@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+    <title>Incidencias durante visitas</title>
+  </head>
+  <body>
+    <h2>Incidencias durante visitas</h2>
+    <p>Este formulario tendrá como objetivo recopilar las incidencias durante visitas, ya sean de verificación o supervisión. Solicitamos de su apoyo para registrar de manera correcta la información y subir la evidencia contundente para qué pueda llegar al área competente.</p>
+    <form id="incidencias-form">
+      <label>Estado:</label><br>
+      <select name="estado">
+        <option value="CDMX">CDMX</option>
+        <option value="EDOMEX">EDOMEX</option>
+        <option value="Hidalgo">Hidalgo</option>
+        <option value="Michoacán">Michoacán</option>
+        <option value="Tlaxcala">Tlaxcala</option>
+        <option value="Morelos">Morelos</option>
+      </select><br><br>
+
+      <label>Folio del Centro de Trabajo:</label><br>
+      <input type="text" name="folio" required><br><br>
+
+      <label>Nombre del CT:</label><br>
+      <input type="text" name="nombreCT" required><br><br>
+
+      <label>Problemática:</label><br>
+      <select name="problematica">
+        <option value="Fallas en la aplicación">Fallas en la aplicación</option>
+        <option value="Vacancia">Vacancia</option>
+        <option value="Gestoría">Gestoría</option>
+        <option value="Incidencias durante las visitas">Incidencias durante las visitas</option>
+        <option value="Desaparición de planes de actividades">Desaparición de planes de actividades</option>
+        <option value="Gestoría con los cambios de domicilio a sucursales">Gestoría con los cambios de domicilio a sucursales</option>
+        <option value="Problemática de segundas visitas repetitivas y frecuentes">Problemática de segundas visitas repetitivas y frecuentes</option>
+        <option value="Otro">Otro</option>
+      </select><br><br>
+
+      <label>Comentario adicional:</label><br>
+      <textarea name="comentario" rows="4" cols="50"></textarea><br><br>
+
+      <label>Nombre del Mentor de la Nación que reporta la problemática:</label><br>
+      <input type="text" name="mentor" required><br><br>
+
+      <label>Evidencia (fotos o videos):</label><br>
+      <input type="file" name="evidencia" multiple><br><br>
+
+      <input type="submit" value="Enviar">
+    </form>
+
+    <div id="response"></div>
+
+    <script>
+      const form = document.getElementById('incidencias-form');
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const formData = new FormData(form);
+        fetch('https://script.google.com/macros/s/AKfycbw6aj84KH3Qt7Y3KC0BerApEuY9M75dVzU51wVM5wGcaBIpgRb95iNkAl1fVlwKMiML/exec', {
+          method: 'POST',
+          body: formData
+        })
+        .then(response => response.text())
+        .then(data => {
+          document.getElementById('response').innerText = data;
+          form.reset();
+        })
+        .catch(error => {
+          document.getElementById('response').innerText = 'Error al enviar el formulario.';
+        });
+      });
+    </script>
+  </body>
+</html>
